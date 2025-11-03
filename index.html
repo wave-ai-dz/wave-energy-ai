@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Wave Energy AI Lab</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body { font-family: Arial; margin: 50px; }
+    h1 { font-size: 30px; font-weight: bold; }
+    p { font-size: 18px; line-height: 1.7; }
+    button { padding: 12px 30px; font-size: 18px; cursor:pointer; }
+  </style>
+</head>
+<body>
+
+<h1>Wave Energy AI – التحكم بالعمود والممتص</h1>
+
+<p>
+هنا راح نجربوا كيف الذكاء الاصطناعي يقرأ قيم الأمواج
+ويحسب أفضل استراتيجية للتحكم
+في نوعين من أجهزة تحويل طاقة الأمواج:
+<br><br>
+- OWC عمود الماء المتأرجح <br>
+- Absorber الممتص
+</p>
+
+<br><br>
+
+<button onclick="simulate()">ابدأ المحاكاة</button>
+
+<p id="out"></p>
+
+<script>
+function simulate() {
+    // أمواج عشوائية
+    let wave = Math.random() * 100;
+
+    // خوارزمية بسيطة توضح مبدأ التحكم:
+    let absorber_power = wave * 0.65;
+    let owc_power = wave * 0.55;
+
+    document.getElementById("out").innerHTML =
+      "قوة الأمواج: " + wave.toFixed(2) + " kW<br>" +
+      "إخراج الممتص: " + absorber_power.toFixed(2) + " kW<br>" +
+      "إخراج العمود OWC: " + owc_power.toFixed(2) + " kW<br><br>" +
+      "🔍 ملاحظة: AI يحاول اختيار الجهاز الذي يعطي أكبر مردودية حسب موجة اللحظة.";
+}
+</script>
+
+</body>
+</html>
